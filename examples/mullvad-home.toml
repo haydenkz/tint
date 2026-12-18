@@ -1,0 +1,22 @@
+# Example tint stack profile: Mullvad (outer) + Home Server LAN (inner)
+# Save to ~/.config/tint/stacks/mullvad-home.toml (or create interactively via `tint`)
+
+[stack]
+name = "mullvad-home"
+kill_switch = true
+allow_local_lan = true
+handshake_timeout = "10s"
+
+[outer]
+config = "/home/you/.config/tint/confs/mullvad.conf"
+interface = "tint-out"
+# mtu = 1420
+
+[inner]
+config = "/home/you/.config/tint/confs/home-lan.conf"
+interface = "tint-in"
+# mtu = 1340                     # Optional; omitted = auto-clamped to outer_mtu - 80
+allowed_ips = ["192.168.2.0/24"] # Override inner AllowedIPs for split-tunnel LAN access
+dns = ["192.168.2.1"]            # Optional internal LAN DNS server (e.g. UniFi / Pi-hole)
+dns_domains = ["internal"]       # Matches *.internal (e.g. unifi.internal, app.internal)
+persistent_keepalive = 25

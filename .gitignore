@@ -1,0 +1,7 @@
+/bin/
+/tint
+*.conf
+*.test
+*.out
+coverage.txt
+.DS_Store
