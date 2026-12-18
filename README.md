@@ -44,6 +44,14 @@ Local network / ISP sees ONLY encrypted WireGuard UDP → Mullvad endpoint
 
 ## Installation
 
+### Quick install
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/haydenkz/tint/main/install.sh | sh
+```
+
+*(Downloads a prebuilt Linux binary if a release is available, or builds from source with Go and installs to `/usr/local/bin/tint`. Use `INSTALL_DIR=~/.local/bin` to install without `sudo`.)*
+
 ### Install with Go
 
 ```bash
@@ -55,13 +63,7 @@ go install github.com/haydenkz/tint/cmd/tint@latest
 ```bash
 git clone https://github.com/haydenkz/tint.git
 cd tint
-go build -o ./bin/tint ./cmd/tint
-```
-
-Optionally install globally into `/usr/local/bin`:
-
-```bash
-sudo install -m 755 ./bin/tint /usr/local/bin/tint
+./install.sh
 ```
 
 ---
